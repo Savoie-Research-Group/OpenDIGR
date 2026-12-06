@@ -1,0 +1,32 @@
+SINGLE-POINT BARRIER BENCHMARK AT IDENTICAL xTB GEOMETRIES (Tier A)
+cases: 112; reference: wB97X-V/def2-TZVP single points (DFT parent)
+note: MACE-POLAR-1 is trained at wB97M-V; systematic functional offsets largely cancel in barriers
+
+GFN2-xTB: complete cases 112/112; barrier pairs 224 (dropped 0 with |val|>=500)
+  MAE 13.25 kcal/mol | median AE 6.41 | q90 28.85 | R 0.809
+    3d: n=72 MAE 13.91 R 0.615
+    4d: n=72 MAE 17.13 R 0.916
+    5d: n=72 MAE 9.30 R 0.920
+    Ln: n=8 MAE 8.00 R 0.608
+    open-shell: n=112 MAE 10.37 R 0.758
+    closed-shell: n=112 MAE 16.13 R 0.837
+
+g-xTB: complete cases 110/112; barrier pairs 220 (dropped 0 with |val|>=500)
+  MAE 2.91 kcal/mol | median AE 1.40 | q90 7.50 | R 0.987
+    3d: n=70 MAE 2.94 R 0.981
+    4d: n=70 MAE 3.12 R 0.983
+    5d: n=72 MAE 2.65 R 0.995
+    Ln: n=8 MAE 3.02 R 0.734
+    open-shell: n=108 MAE 2.80 R 0.972
+    closed-shell: n=112 MAE 3.00 R 0.993
+
+MACE-POLAR-1-L: complete cases 112/112; barrier pairs 224 (dropped 0 with |val|>=500)
+  MAE 2.61 kcal/mol | median AE 1.13 | q90 7.00 | R 0.986
+    3d: n=72 MAE 3.05 R 0.974
+    4d: n=72 MAE 2.91 R 0.987
+    5d: n=72 MAE 1.99 R 0.995
+    Ln: n=8 MAE 1.53 R 0.978
+    open-shell: n=112 MAE 2.52 R 0.979
+    closed-shell: n=112 MAE 2.70 R 0.989
+
+failure summary: g-xTB cases with >=1 failed point: 2; MACE: 0

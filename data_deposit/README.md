@@ -10,6 +10,7 @@ organized into four tiers by use case:
 | 2. Convergence analyses | Functional × element-class crosstabs (Section S15) | ~1.4 MB |
 | 3. Subsets / audits | Per-element subsets, noble-gas audit (Sections S14, lanthanide rebuttal) | ~125 KB |
 | 4. Charge/spin bundle | Author-labeled charge/multiplicity ground truth (Section S3) | 4.3 MB compressed / 98 MB unpacked |
+| 5. Benchmarks and audits | Quality tiers, geometry benchmark, frequency-gate audit, newer-method benchmark (Sections S4.1, S7.1–S7.3) | ~34 MB |
 
 Per-reaction files (`input.xyz`, `finished_first.xyz`, ..., BEM JSONs)
 ship inside the per-reaction archives and are not separately listed here.
@@ -122,6 +123,27 @@ charge_spin_bundle_2026-05-29/
 
 Cited in: SI §S3 (charge/multiplicity validation against 2,275,388 xyz
 files); docx Reviewer 1 Q2 response.
+
+---
+
+## Tier 5 — Benchmarks and audits (Sections S4.1, S7.1–S7.3)
+
+Each folder holds the released records together with the script that produced
+them. Script paths are relative to the folder, so they run from a clone of this
+repository.
+
+| File | Size | SI citation | Contents |
+|---|---:|---|---|
+| `quality_tiers/quality_tiers.csv` | 26 MB | §S7.1 | 154,135 rows, one per DFT-complete calculation archive: xTB and DFT forward/reverse barriers (kcal/mol), the flags `flag_sane_lt500`, `flag_xtb_positive`, `flag_dft_positive`, the tiers `tier2_recommended`, `tier2_strict`, and a pathway `category` |
+| `quality_tiers/quality_tiers.py` | 9 KB | §S7.1 | Builds `quality_tiers.csv` from `../052026-all-DFT-IRC-energies-cleaned.csv`. DFT barriers are measured to the GFN2-xTB-reoptimized endpoints (`DFT_barrier_from_{first,last}_opt_kcalmol`). Re-running reproduces the released CSV byte for byte |
+| `geometry_benchmark/geometry_benchmark_records.csv` | 0.8 MB | §S7.2 | 7,983 rows, one per as-published vs. xTB-refined transition-state pair: heavy-atom RMSD, metal–ligand, reacting-bond, angle and dihedral deviations, stratified by metal block and spin |
+| `geometry_benchmark/sample_pairs.py` | 1 KB | §S7.2 | Step 1: fixed-seed sample of recommended-tier keys from `../quality_tiers/quality_tiers.csv` |
+| `geometry_benchmark/analyze_geometry.py` | 9 KB | §S7.2 | Step 3: alignment and deviation metrics. Reads `../All-reactions.txt` and the `input.xyz` / `ts_final_geometry.xyz` pairs extracted from the per-reaction archives (step 2) |
+| `frequency_audit/freq_audit_records.csv` | 6.6 MB | §S4.1 | 57,772 rows, one per charge variant of a 20,000-structure random sample re-run through the frequency stage: status, number of imaginary modes, largest imaginary frequency (cm⁻¹), wall time |
+| `frequency_audit/freq_audit_summary.txt` | 2 KB | §S4.1 | Band counts of the largest imaginary frequency, at variant and structure level |
+| `frequency_audit/mode_audit_candidates.csv` | 34 KB | §S4.1 | 175 low-frequency candidates with mode-participation metrics (participation ratio, top-atom fractions, metal participation) |
+| `mlip_benchmark/mlip_benchmark_records.csv` | 12 KB | §S7.3 | 112 rows, one per benchmark reaction: DFT, GFN2-xTB, g-xTB and MACE-POLAR-1-L forward/reverse barriers (kcal/mol) at identical geometries |
+| `mlip_benchmark/mlip_benchmark_summary.txt` | 1 KB | §S7.3 | Error statistics by method, metal block and spin |
 
 ---
 

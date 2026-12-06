@@ -1,0 +1,40 @@
+IMAGINARY-FREQUENCY THRESHOLD-SENSITIVITY AUDIT (sampled in-corpus recompute)
+variants attempted: 57772; ok: 53099; failures: {'no_freqs_rc1': 3481, 'no_freqs_rc-6': 736, 'timeout': 132, 'no_freqs_rc-11': 322, 'no_freqs_rc-7': 1, 'no_freqs_rc2': 1}
+structures with >=1 ok variant: 17942
+
+largest-|imag| bands, VARIANT level:
+       none:   13773 (25.9%)
+     (0,20):    1037 (2.0%)
+    [20,50):    2611 (4.9%)
+   [50,100):    3922 (7.4%)
+      >=100:   31756 (59.8%)
+largest-|imag| bands, STRUCTURE level (max over charge variants):
+       none:    1181 (6.6%)
+     (0,20):     196 (1.1%)
+    [20,50):     706 (3.9%)
+   [50,100):    1294 (7.2%)
+      >=100:   14565 (81.2%)
+
+gate ladder (STRUCTURE level): structures passing |v_imag| >= T
+  T= 20:   16565 (92.3%)
+  T= 50:   15859 (88.4%)   [additional exclusions vs T=20: 706 = 4.3% of T=20 passes]
+  T=100:   14565 (81.2%)   [additional exclusions vs T=20: 2000 = 12.1% of T=20 passes]
+
+interpretation aids:
+  contested band (0,20) — rejected by the gate, possibly flat-but-real TSs: 196 structures (1.09%)
+  no imaginary mode at all in any variant: 1181 (6.6%)
+
+EFFECTIVE GATE CRITERION INFERENCE (2026-07-22)
+The recorded pipeline survival is 346,990/2,044,142 = 17.0%. Candidate criteria
+evaluated on the recomputed sample (structure level):
+  max|v|>=20, best of 3 charges: 92.3%   (manuscript's literal description - IRRECONCILABLE)
+  max|v|>=20, neutral charge:    60.6%
+  exactly one imag, any |v|, neutral:        19.4% of ok / 17.9% of attempted
+  exactly one imag AND |v|>=20, neutral:     17.5% of ok / 16.1% of attempted  <-- MATCHES 17.0%
+  exactly one imag AND |v|>=100, neutral:    11.4% of ok
+Conclusion: the corpus-defining TS-candidate filter was "exactly one imaginary
+frequency with |v| >= 20 cm-1 at the default charge assignment" (consistent with
+the archived gate script xtb_TS_check.py, which required exactly one negative
+frequency). The magnitude threshold contributes little attrition; the
+single-mode (true first-order saddle) requirement dominates. Contested (0,20)
+band: 1.09% of structures. xTB technical failures: 8.1% of variants.
