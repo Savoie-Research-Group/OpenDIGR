@@ -26,7 +26,7 @@ ship inside the per-reaction archives and are not separately listed here.
 | `052026-all-DFT-IRC-energies-cleaned.csv` | 35 MB | §S7, §S15 | `scripts/energies/extract_energies.py` (then row-filter for non-empty error + populated barrier columns) |
 | `052026-all-DFT-IRC-energies.csv` ⚠ LFS | 167 MB | §S7 (full table) | `scripts/energies/extract_energies.py` |
 | `transition_metal_oxidation_states.csv` ⚠ LFS | 67 MB | §S13, Figure 2b | YARP `find_lewis.py` (patched, see §S13) + `scripts/os/build_tm_os_matrix.py` |
-| `yyang42_validation_issues_final_result_doi_translated.cleaned.tsv` | 39 MB | §S4, docx Q1 response | pre-validation pipeline (upstream) |
+| `structural_prevalidation_rejects.tsv` | 39 MB | §S4 | pre-validation pipeline (upstream) |
 
 **Schema notes for `paper_methods.csv`** (48,318 DOIs, see SI §S15):
 
@@ -141,7 +141,7 @@ repository.
 | `geometry_benchmark/analyze_geometry.py` | 9 KB | §S7.2 | Step 3: alignment and deviation metrics. Reads `../All-reactions.txt` and the `input.xyz` / `ts_final_geometry.xyz` pairs extracted from the per-reaction archives (step 2) |
 | `frequency_audit/freq_audit_records.csv` | 6.6 MB | §S4.1 | 57,772 rows, one per charge variant of a 20,000-structure random sample re-run through the frequency stage: status, number of imaginary modes, largest imaginary frequency (cm⁻¹), wall time |
 | `frequency_audit/freq_audit_summary.txt` | 2 KB | §S4.1 | Band counts of the largest imaginary frequency, at variant and structure level |
-| `frequency_audit/mode_audit_candidates.csv` | 34 KB | §S4.1 | 175 low-frequency candidates with mode-participation metrics (participation ratio, top-atom fractions, metal participation) |
+| `frequency_audit/mode_audit_candidates.csv` | 57 KB | §S4.1 | Mode-participation metrics (participation ratio, top-atom fractions, metal participation) for 175 stratified near-threshold candidates (bands `(0,20)`, `[20,50)`, `[50,100)` cm⁻¹) plus 120 comparison structures above 100 cm⁻¹ (`ge100_any`: any number of imaginary modes; `ge100_one_imag`: exactly one imaginary mode, i.e. passing the frequency criterion), 60 each; all GFN2-xTB Hessians at the as-published geometries |
 | `mlip_benchmark/mlip_benchmark_records.csv` | 12 KB | §S7.3 | 112 rows, one per benchmark reaction: DFT, GFN2-xTB, g-xTB and MACE-POLAR-1-L forward/reverse barriers (kcal/mol) at identical geometries |
 | `mlip_benchmark/mlip_benchmark_summary.txt` | 1 KB | §S7.3 | Error statistics by method, metal block and spin |
 
@@ -242,7 +242,7 @@ themselves produced upstream by the GoldDIGR core workflow:
   extraction routine described in SI §S13; the routine code is in
   the same `find_lewis.py` (patched 2026-05; see SI §S13 for the
   one-line `el_metals` patch and the three-line non-negativity guard).
-- `yyang42_validation_issues_final_result_doi_translated.cleaned.tsv`
+- `structural_prevalidation_rejects.tsv`
   — the pre-validation reject audit referenced in §S4 and docx Q1.
   Produced by the pre-validation pipeline in the GoldDIGR repository.
 - Per-reaction archives (`*.tar.zst` or `*.zip`) — the full corpus
