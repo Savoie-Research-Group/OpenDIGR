@@ -100,13 +100,13 @@ def quantiles(vals, qs=(0.05, 0.25, 0.5, 0.75, 0.95)):
 
 q_dftmin = quantiles([r["dft_min"] for r in t2])
 
-# ---- competitive / higher-barrier / negative-example categorization ----
+# ---- accessible / higher-barrier / negative-example categorization ----
 COMP_T = 30.0  # headline threshold: min(DFT fwd, rev) <= 30 kcal/mol
 n_comp = sum(1 for r in t2 if r["dft_min"] <= COMP_T)
 n_high = n_t2 - n_comp
 n_neg_examples = N - n_t2  # invalid xTB IRC or runaway values: retained as QC-negative examples
 for r in records:
-    r["category"] = ("competitive" if r["tier2"] and r["dft_min"] <= COMP_T else
+    r["category"] = ("accessible" if r["tier2"] and r["dft_min"] <= COMP_T else
                      "higher_barrier" if r["tier2"] else "negative_example")
 
 # ---- stem-level dedup (collapse charge/spin variants, keep lowest valid dft_min) ----
@@ -172,7 +172,7 @@ for t in THRESHOLDS:
 A(f"quantiles of min-DFT barrier on T2: {json.dumps({str(k): round(v,1) for k,v in q_dftmin.items()})}")
 A("")
 A(f"categories over all {N} DFT-complete archives (headline threshold {COMP_T:.0f} kcal/mol on min DFT barrier):")
-A(f"  competitive     (T2, min DFT <= {COMP_T:.0f}): {n_comp} ({100*n_comp/N:.1f}%)")
+A(f"  accessible      (T2, min DFT <= {COMP_T:.0f}): {n_comp} ({100*n_comp/N:.1f}%)")
 A(f"  higher-barrier  (T2, min DFT  > {COMP_T:.0f}): {n_high} ({100*n_high/N:.1f}%)")
 A(f"  negative-example (invalid xTB IRC / runaway): {n_neg_examples} ({100*n_neg_examples/N:.1f}%)")
 A("")
@@ -181,8 +181,8 @@ A(f"  publications (DOIs) with >=1 valid pathway: {n_dois}")
 A(f"  publications with >=2 valid pathways: {n_dois_multi} ({100*n_dois_multi/n_dois:.1f}%), holding {n_stems_in_multi} pathways")
 A(f"  within-DOI barrier spread (max-min) quantiles: {json.dumps({str(k): round(v,1) for k,v in q_spread.items()})}")
 A(f"  best-vs-runner-up gap quantiles: {json.dumps({str(k): round(v,1) for k,v in q_gap.items()})}")
-A(f"  multi-pathway DOIs whose BEST pathway is competitive (<= {COMP_T:.0f}): {n_doi_best_comp} ({100*n_doi_best_comp/n_dois_multi:.1f}%)")
-A(f"  multi-pathway DOIs where ALL pathways are competitive: {n_doi_all_comp} ({100*n_doi_all_comp/n_dois_multi:.1f}%)")
+A(f"  multi-pathway DOIs whose BEST pathway is accessible (<= {COMP_T:.0f}): {n_doi_best_comp} ({100*n_doi_best_comp/n_dois_multi:.1f}%)")
+A(f"  multi-pathway DOIs where ALL pathways are accessible: {n_doi_all_comp} ({100*n_doi_all_comp/n_dois_multi:.1f}%)")
 A("   => in the complement, the corpus retains documented non-competitive alternatives alongside the viable pathway")
 
 open(OUT_TXT, "w").write("\n".join(L) + "\n")
